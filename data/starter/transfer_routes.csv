@@ -1,0 +1,2 @@
+route_id,source_id,location_id,unit_cost,days,valid_from,valid_to
+TR-000001,LOC-002,LOC-001,20,2,2025-12-29,2026-12-28

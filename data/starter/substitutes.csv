@@ -1,0 +1,2 @@
+substitute_id,sku_id,alternate_sku_id,unit_cost,valid_from,valid_to
+SUB-000001,SKU-000001,SKU-000002,8,2025-12-29,2026-12-28

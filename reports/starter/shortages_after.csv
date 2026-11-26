@@ -1,0 +1,1 @@
+shortage_id,demand_id,sku_id,location_id,week,quantity,priority,criticality,cause,source_ids

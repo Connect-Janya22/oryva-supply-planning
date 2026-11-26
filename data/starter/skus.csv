@@ -1,0 +1,9 @@
+sku_id,name,uom,criticality,category
+SKU-000001,USB-C charger,EA,3,finished
+SKU-000002,Travel charger,EA,3,finished
+SKU-000003,Power module,EA,2,component
+SKU-000004,Desk charging dock,EA,3,finished
+SKU-000005,Accessory 0005,EA,2,finished
+SKU-000006,Accessory 0006,EA,1,finished
+SKU-000007,Accessory 0007,EA,1,finished
+SKU-000008,Accessory 0008,EA,1,finished

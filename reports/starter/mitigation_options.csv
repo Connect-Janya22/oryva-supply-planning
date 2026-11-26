@@ -1,0 +1,120 @@
+mitigation_id,shortage_id,kind,source_id,feasible,covered,remaining,incremental_cost,action_quantity,dispatch_date,arrival_date,reason,recommended
+MIT-SHORT-2026-000370-01,SHORT-2026-000370,new_order,OFF-000005,True,44,0,3388,44,2026-02-01,2026-02-08,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000370-02,SHORT-2026-000370,production,PL-000001,True,12,32,288,12,2026-02-05,2026-02-08,Meets timing and availability,False
+MIT-SHORT-2026-000375-02,SHORT-2026-000375,production,PL-000001,True,1,0,24,1,2026-03-12,2026-03-15,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000375-01,SHORT-2026-000375,new_order,OFF-000005,True,1,0,770,10,2026-03-08,2026-03-15,Meets timing and availability,False
+MIT-SHORT-2026-000376-02,SHORT-2026-000376,production,PL-000001,True,2,0,48,2,2026-03-19,2026-03-22,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000376-01,SHORT-2026-000376,new_order,OFF-000005,True,2,0,770,10,2026-03-15,2026-03-22,Meets timing and availability,False
+MIT-SHORT-2026-000377-02,SHORT-2026-000377,production,PL-000001,True,2,0,48,2,2026-03-26,2026-03-29,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000377-01,SHORT-2026-000377,new_order,OFF-000005,True,2,0,770,10,2026-03-22,2026-03-29,Meets timing and availability,False
+MIT-SHORT-2026-000378-02,SHORT-2026-000378,production,PL-000001,True,12,0,288,12,2026-04-02,2026-04-05,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000378-01,SHORT-2026-000378,new_order,OFF-000005,True,12,0,924,12,2026-03-29,2026-04-05,Meets timing and availability,False
+MIT-SHORT-2026-000328-03,SHORT-2026-000328,new_order,OFF-000005,True,1,0,770,10,2026-04-12,2026-04-19,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000328-04,SHORT-2026-000328,transfer,TR-000001,False,0,1,0,0,2026-04-13,2026-04-15,No transferable source stock,False
+MIT-SHORT-2026-000384-02,SHORT-2026-000384,production,PL-000001,True,2,0,48,2,2026-05-14,2026-05-17,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000384-01,SHORT-2026-000384,new_order,OFF-000005,True,2,0,770,10,2026-05-10,2026-05-17,Meets timing and availability,False
+MIT-SHORT-2026-000385-02,SHORT-2026-000385,production,PL-000001,True,2,0,48,2,2026-05-21,2026-05-24,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000385-01,SHORT-2026-000385,new_order,OFF-000005,True,2,0,770,10,2026-05-17,2026-05-24,Meets timing and availability,False
+MIT-SHORT-2026-000386-02,SHORT-2026-000386,production,PL-000001,True,1,0,24,1,2026-05-28,2026-05-31,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000386-01,SHORT-2026-000386,new_order,OFF-000005,True,1,0,770,10,2026-05-24,2026-05-31,Meets timing and availability,False
+MIT-SHORT-2026-000751-04,SHORT-2026-000751,transfer,TR-000001,True,3,0,60,3,2026-06-01,2026-06-03,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000751-03,SHORT-2026-000751,new_order,OFF-000009,True,3,0,1210,10,2026-05-28,2026-06-07,Meets timing and availability,False
+MIT-SHORT-2026-000388-02,SHORT-2026-000388,production,PL-000001,True,2,0,48,2,2026-06-11,2026-06-14,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000388-01,SHORT-2026-000388,new_order,OFF-000005,True,2,0,770,10,2026-06-07,2026-06-14,Meets timing and availability,False
+MIT-SHORT-2026-000752-04,SHORT-2026-000752,transfer,TR-000001,True,4,0,80,4,2026-06-08,2026-06-10,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000752-03,SHORT-2026-000752,new_order,OFF-000009,True,4,0,1210,10,2026-06-04,2026-06-14,Meets timing and availability,False
+MIT-SHORT-2026-000700-02,SHORT-2026-000700,new_order,OFF-000008,True,3,0,805,5,2026-06-07,2026-06-14,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000389-02,SHORT-2026-000389,production,PL-000001,True,2,0,48,2,2026-06-18,2026-06-21,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000389-01,SHORT-2026-000389,new_order,OFF-000005,True,2,0,770,10,2026-06-14,2026-06-21,Meets timing and availability,False
+MIT-SHORT-2026-000753-04,SHORT-2026-000753,transfer,TR-000001,True,7,0,140,7,2026-06-15,2026-06-17,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000753-03,SHORT-2026-000753,new_order,OFF-000009,True,7,0,1210,10,2026-06-11,2026-06-21,Meets timing and availability,False
+MIT-SHORT-2026-000701-02,SHORT-2026-000701,new_order,OFF-000008,True,1,0,805,5,2026-06-14,2026-06-21,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000390-02,SHORT-2026-000390,production,PL-000001,True,1,0,24,1,2026-06-25,2026-06-28,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000390-01,SHORT-2026-000390,new_order,OFF-000005,True,1,0,770,10,2026-06-21,2026-06-28,Meets timing and availability,False
+MIT-SHORT-2026-000702-02,SHORT-2026-000702,new_order,OFF-000008,True,1,0,805,5,2026-06-21,2026-06-28,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000391-02,SHORT-2026-000391,production,PL-000001,True,2,0,48,2,2026-07-02,2026-07-05,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000391-01,SHORT-2026-000391,new_order,OFF-000005,True,2,0,770,10,2026-06-28,2026-07-05,Meets timing and availability,False
+MIT-SHORT-2026-000340-03,SHORT-2026-000340,new_order,OFF-000005,True,12,0,924,12,2026-07-05,2026-07-12,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000340-04,SHORT-2026-000340,transfer,TR-000001,False,0,12,0,0,2026-07-06,2026-07-08,No transferable source stock,False
+MIT-SHORT-2026-000392-02,SHORT-2026-000392,production,PL-000001,True,1,0,24,1,2026-07-09,2026-07-12,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000392-01,SHORT-2026-000392,new_order,OFF-000005,True,1,0,770,10,2026-07-05,2026-07-12,Meets timing and availability,False
+MIT-SHORT-2026-000704-02,SHORT-2026-000704,new_order,OFF-000008,True,1,0,805,5,2026-07-05,2026-07-12,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000705-02,SHORT-2026-000705,new_order,OFF-000008,True,2,0,805,5,2026-07-12,2026-07-19,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000394-02,SHORT-2026-000394,production,PL-000001,True,3,0,72,3,2026-07-23,2026-07-26,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000394-01,SHORT-2026-000394,new_order,OFF-000005,True,3,0,770,10,2026-07-19,2026-07-26,Meets timing and availability,False
+MIT-SHORT-2026-000758-04,SHORT-2026-000758,transfer,TR-000001,True,5,0,100,5,2026-07-20,2026-07-22,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000758-03,SHORT-2026-000758,new_order,OFF-000009,True,5,0,1210,10,2026-07-16,2026-07-26,Meets timing and availability,False
+MIT-SHORT-2026-000706-02,SHORT-2026-000706,new_order,OFF-000008,True,3,0,805,5,2026-07-19,2026-07-26,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000707-02,SHORT-2026-000707,new_order,OFF-000008,True,3,0,805,5,2026-07-26,2026-08-02,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000759-04,SHORT-2026-000759,transfer,TR-000001,True,3,0,60,3,2026-07-27,2026-07-29,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000759-03,SHORT-2026-000759,new_order,OFF-000009,True,3,0,1210,10,2026-07-23,2026-08-02,Meets timing and availability,False
+MIT-SHORT-2026-000396-02,SHORT-2026-000396,production,PL-000001,True,3,0,72,3,2026-08-06,2026-08-09,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000396-01,SHORT-2026-000396,new_order,OFF-000005,True,3,0,770,10,2026-08-02,2026-08-09,Meets timing and availability,False
+MIT-SHORT-2026-000708-02,SHORT-2026-000708,new_order,OFF-000008,True,3,0,805,5,2026-08-02,2026-08-09,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000760-03,SHORT-2026-000760,new_order,OFF-000009,True,3,0,1210,10,2026-07-30,2026-08-09,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000760-04,SHORT-2026-000760,transfer,TR-000001,False,0,3,0,0,2026-08-03,2026-08-05,No transferable source stock,False
+MIT-SHORT-2026-000761-03,SHORT-2026-000761,new_order,OFF-000009,True,17,0,2057,17,2026-08-06,2026-08-16,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000761-04,SHORT-2026-000761,transfer,TR-000001,False,0,17,0,0,2026-08-10,2026-08-12,No transferable source stock,False
+MIT-SHORT-2026-000709-02,SHORT-2026-000709,new_order,OFF-000008,True,2,0,805,5,2026-08-09,2026-08-16,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000346-03,SHORT-2026-000346,new_order,OFF-000005,True,3,0,770,10,2026-08-16,2026-08-23,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000346-04,SHORT-2026-000346,transfer,TR-000001,False,0,3,0,0,2026-08-17,2026-08-19,No transferable source stock,False
+MIT-SHORT-2026-000398-01,SHORT-2026-000398,new_order,OFF-000005,True,3,0,770,10,2026-08-16,2026-08-23,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000398-02,SHORT-2026-000398,production,PL-000001,True,2,1,48,2,2026-08-20,2026-08-23,Meets timing and availability,False
+MIT-SHORT-2026-000762-03,SHORT-2026-000762,new_order,OFF-000009,True,3,0,1210,10,2026-08-13,2026-08-23,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000762-04,SHORT-2026-000762,transfer,TR-000001,False,0,3,0,0,2026-08-17,2026-08-19,No transferable source stock,False
+MIT-SHORT-2026-000711-02,SHORT-2026-000711,new_order,OFF-000008,True,3,0,805,5,2026-08-23,2026-08-30,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000349-03,SHORT-2026-000349,new_order,OFF-000005,True,4,0,770,10,2026-09-06,2026-09-13,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000349-04,SHORT-2026-000349,transfer,TR-000001,False,0,4,0,0,2026-09-07,2026-09-09,No transferable source stock,False
+MIT-SHORT-2026-000713-02,SHORT-2026-000713,new_order,OFF-000008,True,6,0,966,6,2026-09-06,2026-09-13,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000765-03,SHORT-2026-000765,new_order,OFF-000009,True,2,0,1210,10,2026-09-03,2026-09-13,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000765-04,SHORT-2026-000765,transfer,TR-000001,False,0,2,0,0,2026-09-07,2026-09-09,No transferable source stock,False
+MIT-SHORT-2026-000714-02,SHORT-2026-000714,new_order,OFF-000008,True,5,0,805,5,2026-09-13,2026-09-20,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000351-03,SHORT-2026-000351,new_order,OFF-000005,True,3,0,770,10,2026-09-20,2026-09-27,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000351-04,SHORT-2026-000351,transfer,TR-000001,False,0,3,0,0,2026-09-21,2026-09-23,No transferable source stock,False
+MIT-SHORT-2026-000715-02,SHORT-2026-000715,new_order,OFF-000008,True,6,0,966,6,2026-09-20,2026-09-27,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000716-02,SHORT-2026-000716,new_order,OFF-000008,True,5,0,805,5,2026-09-27,2026-10-04,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000768-03,SHORT-2026-000768,new_order,OFF-000009,True,2,0,1210,10,2026-09-24,2026-10-04,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000768-04,SHORT-2026-000768,transfer,TR-000001,False,0,2,0,0,2026-09-28,2026-09-30,No transferable source stock,False
+MIT-SHORT-2026-000717-02,SHORT-2026-000717,new_order,OFF-000008,True,5,0,805,5,2026-10-04,2026-10-11,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000354-03,SHORT-2026-000354,new_order,OFF-000005,True,5,0,770,10,2026-10-11,2026-10-18,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000354-04,SHORT-2026-000354,transfer,TR-000001,False,0,5,0,0,2026-10-12,2026-10-14,No transferable source stock,False
+MIT-SHORT-2026-000718-02,SHORT-2026-000718,new_order,OFF-000008,True,6,0,966,6,2026-10-11,2026-10-18,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000770-03,SHORT-2026-000770,new_order,OFF-000009,True,4,0,1210,10,2026-10-08,2026-10-18,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000770-04,SHORT-2026-000770,transfer,TR-000001,False,0,4,0,0,2026-10-12,2026-10-14,No transferable source stock,False
+MIT-SHORT-2026-000407-01,SHORT-2026-000407,new_order,OFF-000005,True,3,0,770,10,2026-10-18,2026-10-25,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000407-02,SHORT-2026-000407,production,PL-000001,True,2,1,48,2,2026-10-22,2026-10-25,Meets timing and availability,False
+MIT-SHORT-2026-000771-03,SHORT-2026-000771,new_order,OFF-000009,True,1,0,1210,10,2026-10-15,2026-10-25,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000771-04,SHORT-2026-000771,transfer,TR-000001,False,0,1,0,0,2026-10-19,2026-10-21,No transferable source stock,False
+MIT-SHORT-2026-000719-02,SHORT-2026-000719,new_order,OFF-000008,True,5,0,805,5,2026-10-18,2026-10-25,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000356-03,SHORT-2026-000356,new_order,OFF-000005,True,1,0,770,10,2026-10-25,2026-11-01,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000356-04,SHORT-2026-000356,transfer,TR-000001,False,0,1,0,0,2026-10-26,2026-10-28,No transferable source stock,False
+MIT-SHORT-2026-000720-02,SHORT-2026-000720,new_order,OFF-000008,True,16,0,2576,16,2026-10-25,2026-11-01,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000721-02,SHORT-2026-000721,new_order,OFF-000008,True,6,0,966,6,2026-11-01,2026-11-08,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000773-03,SHORT-2026-000773,new_order,OFF-000009,True,4,0,1210,10,2026-10-29,2026-11-08,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000773-04,SHORT-2026-000773,transfer,TR-000001,False,0,4,0,0,2026-11-02,2026-11-04,No transferable source stock,False
+MIT-SHORT-2026-000358-03,SHORT-2026-000358,new_order,OFF-000005,True,1,0,770,10,2026-11-08,2026-11-15,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000358-04,SHORT-2026-000358,transfer,TR-000001,False,0,1,0,0,2026-11-09,2026-11-11,No transferable source stock,False
+MIT-SHORT-2026-000774-03,SHORT-2026-000774,new_order,OFF-000009,True,1,0,1210,10,2026-11-05,2026-11-15,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000774-04,SHORT-2026-000774,transfer,TR-000001,False,0,1,0,0,2026-11-09,2026-11-11,No transferable source stock,False
+MIT-SHORT-2026-000722-02,SHORT-2026-000722,new_order,OFF-000008,True,2,0,805,5,2026-11-08,2026-11-15,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000775-03,SHORT-2026-000775,new_order,OFF-000009,True,19,0,2299,19,2026-11-12,2026-11-22,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000775-04,SHORT-2026-000775,transfer,TR-000001,False,0,19,0,0,2026-11-16,2026-11-18,No transferable source stock,False
+MIT-SHORT-2026-000412-02,SHORT-2026-000412,production,PL-000001,True,1,0,24,1,2026-11-26,2026-11-29,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000412-01,SHORT-2026-000412,new_order,OFF-000005,True,1,0,770,10,2026-11-22,2026-11-29,Meets timing and availability,False
+MIT-SHORT-2026-000724-02,SHORT-2026-000724,new_order,OFF-000008,True,4,0,805,5,2026-11-22,2026-11-29,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000776-03,SHORT-2026-000776,new_order,OFF-000009,True,3,0,1210,10,2026-11-19,2026-11-29,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000776-04,SHORT-2026-000776,transfer,TR-000001,False,0,3,0,0,2026-11-23,2026-11-25,No transferable source stock,False
+MIT-SHORT-2026-000725-02,SHORT-2026-000725,new_order,OFF-000008,True,4,0,805,5,2026-11-29,2026-12-06,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000362-03,SHORT-2026-000362,new_order,OFF-000005,True,1,0,770,10,2026-12-06,2026-12-13,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000362-04,SHORT-2026-000362,transfer,TR-000001,False,0,1,0,0,2026-12-07,2026-12-09,No transferable source stock,False
+MIT-SHORT-2026-000414-01,SHORT-2026-000414,new_order,OFF-000005,True,3,0,770,10,2026-12-06,2026-12-13,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000414-02,SHORT-2026-000414,production,PL-000001,True,1,2,24,1,2026-12-10,2026-12-13,Meets timing and availability,False
+MIT-SHORT-2026-000726-02,SHORT-2026-000726,new_order,OFF-000008,True,3,0,805,5,2026-12-06,2026-12-13,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000778-03,SHORT-2026-000778,new_order,OFF-000009,True,1,0,1210,10,2026-12-03,2026-12-13,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000778-04,SHORT-2026-000778,transfer,TR-000001,False,0,1,0,0,2026-12-07,2026-12-09,No transferable source stock,False
+MIT-SHORT-2026-000727-02,SHORT-2026-000727,new_order,OFF-000008,True,4,0,805,5,2026-12-13,2026-12-20,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000364-03,SHORT-2026-000364,new_order,OFF-000005,True,1,0,770,10,2026-12-20,2026-12-27,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000364-04,SHORT-2026-000364,transfer,TR-000001,False,0,1,0,0,2026-12-21,2026-12-23,No transferable source stock,False
+MIT-SHORT-2026-000728-02,SHORT-2026-000728,new_order,OFF-000008,True,2,0,805,5,2026-12-20,2026-12-27,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000572-03,SHORT-2026-000572,new_order,OFF-000007,True,1,0,735,5,2026-12-17,2026-12-27,"Recommended: most on-time units, then lowest cost",True
+MIT-SHORT-2026-000572-04,SHORT-2026-000572,transfer,TR-000001,False,0,1,0,0,2026-12-21,2026-12-23,No transferable source stock,False

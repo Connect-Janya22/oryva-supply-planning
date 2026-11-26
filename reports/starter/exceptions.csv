@@ -1,0 +1,6 @@
+case_id,issue_type,target_table,target_id,field,value,observe_type,observe_id,actual_code,actual_week10_receipts,actual_week10_unmet,actual_reason,expected_code,expected_week10_receipts,expected_week10_unmet,expected_reason,passed
+CASE-01,inbound_twice,inventory,INV-000017,copy_as,INV-999999,receipt_issue,INV-999999,duplicate_inbound,80,0,Inbound mirror already recorded for this PO,duplicate_inbound,80,0,Inbound mirror already recorded for this PO,True
+CASE-02,unapproved_substitute,purchase_orders,PO-2026-000002,delay_to,2026-03-09,substitute,SUB-000001,unapproved_substitute,30,30,Substitute approval missing,unapproved_substitute,30,30,Substitute approval missing,True
+CASE-03,supplier_capacity,supplier_capacity,CAP-000009,quantity,29,receipt_issue,PO-2026-000001,supplier_capacity,50,10,Supplier booking-week capacity exceeded,supplier_capacity,50,10,Supplier booking-week capacity exceeded,True
+CASE-04,ignored_lead_time,purchase_orders,PO-2026-000001,order_date,2026-02-24,receipt_issue,PO-2026-000001,lead_time,50,10,Committed date violates supplier lead time,lead_time,50,10,Committed date violates supplier lead time,True
+CASE-05,uom_mismatch,purchase_orders,PO-2026-000001,uom,BOX,receipt_issue,PO-2026-000001,uom_mismatch,50,10,Purchase order UOM differs from SKU base UOM,uom_mismatch,50,10,Purchase order UOM differs from SKU base UOM,True

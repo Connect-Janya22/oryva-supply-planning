@@ -1,0 +1,2 @@
+bom_id,sku_id,component_sku_id,units_per,valid_from,valid_to
+BOM-000001,SKU-000004,SKU-000003,2,2025-12-29,2026-12-28

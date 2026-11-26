@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.codex/
+data/full/
+reports/full/
+
+ORYVA_AI_Submission.zip

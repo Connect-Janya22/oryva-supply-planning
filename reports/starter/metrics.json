@@ -1,0 +1,11 @@
+{
+  "actions_reconciled": 72,
+  "incremental_cost_inr": 54611,
+  "input_issues": 0,
+  "new_on_time_units_unmet_after": 0,
+  "new_on_time_units_unmet_before": 539,
+  "shortage_count_after": 0,
+  "shortage_count_before": 114,
+  "weekly_rows_reconciled_after": 832,
+  "weekly_rows_reconciled_before": 832
+}

@@ -1,0 +1,6 @@
+case_id,expected_code,expected_week10_receipts,expected_week10_unmet,expected_reason
+CASE-01,duplicate_inbound,80,0,Inbound mirror already recorded for this PO
+CASE-02,unapproved_substitute,30,30,Substitute approval missing
+CASE-03,supplier_capacity,50,10,Supplier booking-week capacity exceeded
+CASE-04,lead_time,50,10,Committed date violates supplier lead time
+CASE-05,uom_mismatch,50,10,Purchase order UOM differs from SKU base UOM

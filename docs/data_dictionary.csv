@@ -1,0 +1,208 @@
+table,field,type,required,allowed_values,units,uniqueness,foreign_key,validation_or_derivation
+skus,sku_id,id,yes,SKU-\d{6},,PK,,"Follow type, allowed values and key rules."
+skus,name,str,yes,nonempty text,,,,"Follow type, allowed values and key rules."
+skus,uom,enum,yes,EA|BOX,,,,"Follow type, allowed values and key rules."
+skus,criticality,enum,yes,1|2|3,,,,"Follow type, allowed values and key rules."
+skus,category,enum,yes,finished|component,,,,"Follow type, allowed values and key rules."
+locations,location_id,id,yes,LOC-\d{3},,PK,,"Follow type, allowed values and key rules."
+locations,name,str,yes,nonempty text,,,,"Follow type, allowed values and key rules."
+locations,type,enum,yes,warehouse|plant,,,,"Follow type, allowed values and key rules."
+suppliers,supplier_id,id,yes,SUP-\d{4},,PK,,"Follow type, allowed values and key rules."
+suppliers,name,str,yes,nonempty text,,,,"Follow type, allowed values and key rules."
+forecast_demand,demand_id,id,yes,DEM-SKU-\d{6}-LOC-\d{3}-2026W\d{2},,PK,,"Encodes the exact SKU, location and 2026 ISO week."
+forecast_demand,sku_id,str,yes,existing parent ID,,"Composite UQ (sku_id, location_id, week)",skus.sku_id,"Follow type, allowed values and key rules."
+forecast_demand,location_id,str,yes,existing parent ID,,"Composite UQ (sku_id, location_id, week)",locations.location_id,"Follow type, allowed values and key rules."
+forecast_demand,week,int,yes,1..52,ISO week of 2026,"Composite UQ (sku_id, location_id, week)",,"Follow type, allowed values and key rules."
+forecast_demand,quantity,int,yes,>=0,base units,,,"Follow type, allowed values and key rules."
+forecast_demand,uom,enum,yes,EA|BOX,,,,Must equal the SKU base UOM.
+inventory,inventory_id,id,yes,INV-\d{6},,PK,,"Follow type, allowed values and key rules."
+inventory,sku_id,str,yes,existing parent ID,,"Composite UQ (sku_id, location_id, snapshot_date, kind, source_po_id)",skus.sku_id,"Follow type, allowed values and key rules."
+inventory,location_id,str,yes,existing parent ID,,"Composite UQ (sku_id, location_id, snapshot_date, kind, source_po_id)",locations.location_id,"Follow type, allowed values and key rules."
+inventory,snapshot_date,date,yes,ISO YYYY-MM-DD,,"Composite UQ (sku_id, location_id, snapshot_date, kind, source_po_id)",,"Equals horizon start, 2025-12-29."
+inventory,kind,enum,yes,on_hand|inbound,,"Composite UQ (sku_id, location_id, snapshot_date, kind, source_po_id)",,"Follow type, allowed values and key rules."
+inventory,quantity,int,yes,>=0,base units,,,Inbound mirror must equal source PO quantity. Never added twice.
+inventory,uom,enum,yes,EA|BOX,,,,Must equal the SKU base UOM.
+inventory,source_po_id,str,no,existing parent ID,,"Composite UQ (sku_id, location_id, snapshot_date, kind, source_po_id)",purchase_orders.po_id,"Required for an inbound mirror, blank for on-hand stock."
+supplier_skus,offer_id,id,yes,OFF-\d{6},,PK,,"Follow type, allowed values and key rules."
+supplier_skus,supplier_id,str,yes,existing parent ID,,"Non-overlapping intervals per (supplier_id, sku_id)",suppliers.supplier_id,"Follow type, allowed values and key rules."
+supplier_skus,sku_id,str,yes,existing parent ID,,"Non-overlapping intervals per (supplier_id, sku_id)",skus.sku_id,"Follow type, allowed values and key rules."
+supplier_skus,moq,int,yes,>0,base units,,,Purchase quantity must be at least this amount.
+supplier_skus,unit_cost,int,yes,>=0,INR per base unit,,,"Follow type, allowed values and key rules."
+supplier_skus,expedite_limit,int,yes,>0,base units,,,Maximum cumulative quantity expedited from one PO.
+supplier_skus,expedite_unit_cost,int,yes,>=0,INR per base unit,,,"Follow type, allowed values and key rules."
+supplier_skus,expedite_days,int,yes,>=0,calendar days,,,"Follow type, allowed values and key rules."
+supplier_skus,valid_from,date,yes,ISO YYYY-MM-DD,,,,Half-open date interval with valid_from strictly earlier than valid_to.
+supplier_skus,valid_to,date,yes,ISO YYYY-MM-DD,,,,Half-open date interval with valid_from strictly earlier than valid_to.
+supplier_capacity,capacity_id,id,yes,CAP-\d{6},,PK,,"Follow type, allowed values and key rules."
+supplier_capacity,supplier_id,str,yes,existing parent ID,,"Composite UQ (supplier_id, week)",suppliers.supplier_id,"Follow type, allowed values and key rules."
+supplier_capacity,week,int,yes,1..52,ISO week of 2026,"Composite UQ (supplier_id, week)",,"Follow type, allowed values and key rules."
+supplier_capacity,quantity,int,yes,>=0,base units,,,"Follow type, allowed values and key rules."
+lead_times,lead_time_id,id,yes,LT-\d{6},,PK,,"Follow type, allowed values and key rules."
+lead_times,offer_id,str,yes,existing parent ID,,Non-overlapping intervals per (offer_id),supplier_skus.offer_id,"Follow type, allowed values and key rules."
+lead_times,days,int,yes,>=0,calendar days,,,"Follow type, allowed values and key rules."
+lead_times,valid_from,date,yes,ISO YYYY-MM-DD,,,,Half-open date interval with valid_from strictly earlier than valid_to.
+lead_times,valid_to,date,yes,ISO YYYY-MM-DD,,,,Half-open date interval with valid_from strictly earlier than valid_to.
+purchase_orders,po_id,id,yes,PO-2026-\d{6},,PK,,"Follow type, allowed values and key rules."
+purchase_orders,offer_id,str,yes,existing parent ID,,,supplier_skus.offer_id,"Follow type, allowed values and key rules."
+purchase_orders,location_id,str,yes,existing parent ID,,,locations.location_id,"Follow type, allowed values and key rules."
+purchase_orders,order_date,date,yes,ISO YYYY-MM-DD,,,,Bookings are against this date's ISO week.
+purchase_orders,committed_date,date,yes,ISO YYYY-MM-DD,,,,At least placement date plus effective lead time. Original date is immutable.
+purchase_orders,quantity,int,yes,>=0,base units,,,Must clear MOQ and shared weekly supplier capacity.
+purchase_orders,uom,enum,yes,EA|BOX,,,,Must equal the effective offer SKU's base UOM.
+purchase_orders,status,enum,yes,open|in_transit|cancelled|received,,,,Only open/in-transit POs contribute. Received records belong to pre-horizon history.
+purchase_order_events,event_id,id,yes,EVT-\d{6},,PK,,"Follow type, allowed values and key rules."
+purchase_order_events,po_id,str,yes,existing parent ID,,"Composite UQ (po_id, event_date)",purchase_orders.po_id,"Follow type, allowed values and key rules."
+purchase_order_events,event_date,date,yes,ISO YYYY-MM-DD,,"Composite UQ (po_id, event_date)",,"Within placement and prior arrival, strictly increasing per PO."
+purchase_order_events,type,enum,yes,delayed,,,,"Follow type, allowed values and key rules."
+purchase_order_events,previous_date,date,yes,ISO YYYY-MM-DD,,,,Equals the prior effective arrival before this event.
+purchase_order_events,revised_date,date,yes,ISO YYYY-MM-DD,,,,Strictly later than previous_date.
+production_capacity,production_capacity_id,id,yes,PC-\d{6},,PK,,"Follow type, allowed values and key rules."
+production_capacity,location_id,str,yes,existing parent ID,,"Composite UQ (location_id, week)",locations.location_id,"Follow type, allowed values and key rules."
+production_capacity,week,int,yes,1..52,ISO week of 2026,"Composite UQ (location_id, week)",,"Follow type, allowed values and key rules."
+production_capacity,quantity,int,yes,>=0,base units,,,"Follow type, allowed values and key rules."
+production_lanes,lane_id,id,yes,PL-\d{6},,PK,,"Follow type, allowed values and key rules."
+production_lanes,sku_id,str,yes,existing parent ID,,"Non-overlapping intervals per (sku_id, location_id)",skus.sku_id,"Follow type, allowed values and key rules."
+production_lanes,location_id,str,yes,existing parent ID,,"Non-overlapping intervals per (sku_id, location_id)",locations.location_id,Plant providing shared production capacity.
+production_lanes,unit_cost,int,yes,>=0,INR per base unit,,,"Follow type, allowed values and key rules."
+production_lanes,days,int,yes,>=0,calendar days,,,"Follow type, allowed values and key rules."
+production_lanes,valid_from,date,yes,ISO YYYY-MM-DD,,,,Half-open date interval with valid_from strictly earlier than valid_to.
+production_lanes,valid_to,date,yes,ISO YYYY-MM-DD,,,,Half-open date interval with valid_from strictly earlier than valid_to.
+bom,bom_id,id,yes,BOM-\d{6},,PK,,"Follow type, allowed values and key rules."
+bom,sku_id,str,yes,existing parent ID,,"Non-overlapping intervals per (sku_id, component_sku_id)",skus.sku_id,Must be a finished SKU.
+bom,component_sku_id,str,yes,existing parent ID,,"Non-overlapping intervals per (sku_id, component_sku_id)",skus.sku_id,Must be a component SKU.
+bom,units_per,int,yes,>0,component base units per finished unit,,,"Follow type, allowed values and key rules."
+bom,valid_from,date,yes,ISO YYYY-MM-DD,,,,Half-open date interval with valid_from strictly earlier than valid_to.
+bom,valid_to,date,yes,ISO YYYY-MM-DD,,,,Half-open date interval with valid_from strictly earlier than valid_to.
+production_plan,production_id,id,yes,PROD-\d{6},,PK,,"Follow type, allowed values and key rules."
+production_plan,lane_id,str,yes,existing parent ID,,,production_lanes.lane_id,"Follow type, allowed values and key rules."
+production_plan,start_date,date,yes,ISO YYYY-MM-DD,,,,"Follow type, allowed values and key rules."
+production_plan,completion_date,date,yes,ISO YYYY-MM-DD,,,,At least job start plus effective lane lead time.
+production_plan,quantity,int,yes,>=0,base units,,,Must fit plant launch capacity and available effective BOM components.
+production_plan,status,enum,yes,firm|cancelled|completed,,,,Only firm jobs contribute. Completed records belong to pre-horizon history.
+transfer_routes,route_id,id,yes,TR-\d{6},,PK,,"Follow type, allowed values and key rules."
+transfer_routes,source_id,str,yes,existing parent ID,,"Non-overlapping intervals per (source_id, location_id)",locations.location_id,Source differs from destination.
+transfer_routes,location_id,str,yes,existing parent ID,,"Non-overlapping intervals per (source_id, location_id)",locations.location_id,"Follow type, allowed values and key rules."
+transfer_routes,unit_cost,int,yes,>=0,INR per base unit,,,"Follow type, allowed values and key rules."
+transfer_routes,days,int,yes,>=0,calendar days,,,"Follow type, allowed values and key rules."
+transfer_routes,valid_from,date,yes,ISO YYYY-MM-DD,,,,Half-open date interval with valid_from strictly earlier than valid_to.
+transfer_routes,valid_to,date,yes,ISO YYYY-MM-DD,,,,Half-open date interval with valid_from strictly earlier than valid_to.
+substitutes,substitute_id,id,yes,SUB-\d{6},,PK,,"Follow type, allowed values and key rules."
+substitutes,sku_id,str,yes,existing parent ID,,"Non-overlapping intervals per (sku_id, alternate_sku_id)",skus.sku_id,"Follow type, allowed values and key rules."
+substitutes,alternate_sku_id,str,yes,existing parent ID,,"Non-overlapping intervals per (sku_id, alternate_sku_id)",skus.sku_id,Differs from requested SKU. Base UOM must match to use the option.
+substitutes,unit_cost,int,yes,>=0,INR per base unit,,,"Follow type, allowed values and key rules."
+substitutes,valid_from,date,yes,ISO YYYY-MM-DD,,,,Half-open date interval with valid_from strictly earlier than valid_to.
+substitutes,valid_to,date,yes,ISO YYYY-MM-DD,,,,Half-open date interval with valid_from strictly earlier than valid_to.
+approvals,approval_id,id,yes,APP-\d{6},,PK,,"Follow type, allowed values and key rules."
+approvals,substitute_id,str,yes,existing parent ID,,"Non-overlapping intervals per (substitute_id, location_id)",substitutes.substitute_id,"Follow type, allowed values and key rules."
+approvals,location_id,str,yes,existing parent ID,,"Non-overlapping intervals per (substitute_id, location_id)",locations.location_id,"Follow type, allowed values and key rules."
+approvals,valid_from,date,yes,ISO YYYY-MM-DD,,,,Half-open date interval with valid_from strictly earlier than valid_to.
+approvals,valid_to,date,yes,ISO YYYY-MM-DD,,,,Half-open date interval with valid_from strictly earlier than valid_to.
+case_inputs,case_id,id,yes,CASE-\d{2},,PK,,"Follow type, allowed values and key rules."
+case_inputs,issue_type,enum,yes,inbound_twice|unapproved_substitute|supplier_capacity|ignored_lead_time|uom_mismatch,,,,"Follow type, allowed values and key rules."
+case_inputs,target_table,str,yes,nonempty text,,,,Determined by the named issue type.
+case_inputs,target_id,str,yes,nonempty text,,,,Existing primary key of target_table.
+case_inputs,field,str,yes,nonempty text,,,,Type-specific field or isolated replay operation.
+case_inputs,value,str,yes,nonempty text,,,,"Typed replacement value, duplicate ID or revised date for the replay."
+case_inputs,observe_type,str,yes,nonempty text,,,,"receipt_issue or substitute, as specified by issue_type."
+case_inputs,observe_id,str,yes,nonempty text,,,,"Source PO, injected inventory ID or substitution mapping."
+shortages,shortage_id,id,yes,SHORT-2026-######,,PK,,Stable 1-based counter for covered SKU/location/week.
+shortages,demand_id,id,yes,DEM-<sku>-<loc>-2026W##,,,forecast_demand.demand_id,Forecast responsible for new unmet demand.
+shortages,sku_id,id,yes,SKU-######,,,skus.sku_id,SKU of the affected projection or record.
+shortages,location_id,id,yes,LOC-###,,,locations.location_id,Location of the affected record.
+shortages,week,int,yes,1..52,ISO week of 2026,,,Demand or projection week.
+shortages,quantity,int,yes,>=0,base units,,,"Positive newly unmet for a shortage, or nonnegative receipt quantity."
+shortages,priority,int,yes,>0,rank,,,"Week asc, criticality desc, quantity desc, stable ID asc."
+shortages,criticality,int,yes,1|2|3,rank,,,From the SKU master. 3 is highest.
+shortages,cause,str,yes,derived text,,,,"Delay, input rejection, backlog and/or insufficient eligible supply."
+shortages,source_ids,str,yes,pipe-delimited record IDs,,,,"Forecast, stock, receipt, excluded input and delay evidence."
+shortages_after,shortage_id,id,yes,SHORT-2026-######,,PK,,Stable 1-based counter for covered SKU/location/week.
+shortages_after,demand_id,id,yes,DEM-<sku>-<loc>-2026W##,,,forecast_demand.demand_id,Forecast responsible for new unmet demand.
+shortages_after,sku_id,id,yes,SKU-######,,,skus.sku_id,SKU of the affected projection or record.
+shortages_after,location_id,id,yes,LOC-###,,,locations.location_id,Location of the affected record.
+shortages_after,week,int,yes,1..52,ISO week of 2026,,,Demand or projection week.
+shortages_after,quantity,int,yes,>=0,base units,,,"Positive newly unmet for a shortage, or nonnegative receipt quantity."
+shortages_after,priority,int,yes,>0,rank,,,"Week asc, criticality desc, quantity desc, stable ID asc."
+shortages_after,criticality,int,yes,1|2|3,rank,,,From the SKU master. 3 is highest.
+shortages_after,cause,str,yes,derived text,,,,"Delay, input rejection, backlog and/or insufficient eligible supply."
+shortages_after,source_ids,str,yes,pipe-delimited record IDs,,,,"Forecast, stock, receipt, excluded input and delay evidence."
+mitigation_options,mitigation_id,id,yes,MIT-<shortage-id>-##,,PK,,Stable candidate ordinal for the shortage and configured source.
+mitigation_options,shortage_id,id,yes,SHORT-2026-######,,,shortages.shortage_id,Stable 1-based counter for covered SKU/location/week.
+mitigation_options,kind,enum,yes,transfer|expedite|substitute|new_order|production,,,,Selects the source entity for an option.
+mitigation_options,source_id,id,yes,typed source key,,,,"PO, route, substitute mapping, supplier offer, plant lane or input record."
+mitigation_options,feasible,bool,yes,True|False,,,,"Satisfies timing, terms and resources and improves on-time demand."
+mitigation_options,covered,int,yes,>=0,base units,,,Reduction in current-week newly unmet demand if applied.
+mitigation_options,remaining,int,yes,>=0,base units,,,Current unmitigated new unmet minus covered.
+mitigation_options,incremental_cost,int,yes,>=0,INR,,,Action quantity times incremental unit cost. Zero for a rejected action.
+mitigation_options,action_quantity,int,yes,>=0,base units,,,Full quantity reserved and received. Can exceed units covered.
+mitigation_options,dispatch_date,date,no,YYYY-MM-DD,,,,Planned dispatch/start. Blank if no date was selected.
+mitigation_options,arrival_date,date,no,YYYY-MM-DD,,,,Planned receipt date. Blank if no date was selected.
+mitigation_options,reason,str,yes,derived text,,,,"Policy reason, rejection explanation or decision rule."
+mitigation_options,recommended,bool,yes,True|False,,,,"At most one candidate per shortage, selected by coverage then cost."
+weekly_baseline,sku_id,id,yes,SKU-######,,"Composite PK (sku_id, location_id, week)",skus.sku_id,SKU of the affected projection or record.
+weekly_baseline,location_id,id,yes,LOC-###,,"Composite PK (sku_id, location_id, week)",locations.location_id,Location of the affected record.
+weekly_baseline,week,int,yes,1..52,ISO week of 2026,"Composite PK (sku_id, location_id, week)",,Demand or projection week.
+weekly_baseline,opening,int,yes,signed,base units,,,First-week snapshot or previous week's closing.
+weekly_baseline,receipts,int,yes,>=0,base units,,,Sum of accepted supply arrivals in the week.
+weekly_baseline,debits,int,yes,>=0,base units,,,"Outbound transfer, substitute or BOM withdrawal."
+weekly_baseline,demand,int,yes,>=0,base units,,,Forecast in the week.
+weekly_baseline,closing,int,yes,signed,base units,,,Opening plus receipts minus debits and demand.
+weekly_baseline,new_unmet,int,yes,>=0,base units,,,"min(demand, max(0, -closing))."
+weekly_baseline,opening_backlog,int,yes,>=0,base units,,,"max(0, -opening)."
+weekly_baseline,receipt_ids,str,no,pipe-delimited receipt IDs,,,,Individual eligible receipts during the week. Blank if none.
+weekly_after,sku_id,id,yes,SKU-######,,"Composite PK (sku_id, location_id, week)",skus.sku_id,SKU of the affected projection or record.
+weekly_after,location_id,id,yes,LOC-###,,"Composite PK (sku_id, location_id, week)",locations.location_id,Location of the affected record.
+weekly_after,week,int,yes,1..52,ISO week of 2026,"Composite PK (sku_id, location_id, week)",,Demand or projection week.
+weekly_after,opening,int,yes,signed,base units,,,First-week snapshot or previous week's closing.
+weekly_after,receipts,int,yes,>=0,base units,,,Sum of accepted supply arrivals in the week.
+weekly_after,debits,int,yes,>=0,base units,,,"Outbound transfer, substitute or BOM withdrawal."
+weekly_after,demand,int,yes,>=0,base units,,,Forecast in the week.
+weekly_after,closing,int,yes,signed,base units,,,Opening plus receipts minus debits and demand.
+weekly_after,new_unmet,int,yes,>=0,base units,,,"min(demand, max(0, -closing))."
+weekly_after,opening_backlog,int,yes,>=0,base units,,,"max(0, -opening)."
+weekly_after,receipt_ids,str,no,pipe-delimited receipt IDs,,,,Individual eligible receipts during the week. Blank if none.
+receipts_baseline,receipt_id,id,yes,PO|PROD|MIT identifier,,PK,,Accepted source record or applied action.
+receipts_baseline,sku_id,id,yes,SKU-######,,,skus.sku_id,SKU of the affected projection or record.
+receipts_baseline,location_id,id,yes,LOC-###,,,locations.location_id,Location of the affected record.
+receipts_baseline,date,date,yes,YYYY-MM-DD,,,,"Effective receipt date derived from order, events or action."
+receipts_baseline,quantity,int,yes,>=0,base units,,,"Positive newly unmet for a shortage, or nonnegative receipt quantity."
+receipts_baseline,kind,enum,yes,purchase_order|production|transfer|expedite|substitute|new_order,,,,Origin of the eligible or scenario receipt.
+receipts_after,receipt_id,id,yes,PO|PROD|MIT identifier,,PK,,Accepted source record or applied action.
+receipts_after,sku_id,id,yes,SKU-######,,,skus.sku_id,SKU of the affected projection or record.
+receipts_after,location_id,id,yes,LOC-###,,,locations.location_id,Location of the affected record.
+receipts_after,date,date,yes,YYYY-MM-DD,,,,"Effective receipt date derived from order, events or action."
+receipts_after,quantity,int,yes,>=0,base units,,,"Positive newly unmet for a shortage, or nonnegative receipt quantity."
+receipts_after,kind,enum,yes,purchase_order|production|transfer|expedite|substitute|new_order,,,,Origin of the eligible or scenario receipt.
+action_ledger,mitigation_id,id,yes,MIT-<shortage-id>-##,,"Composite PK (mitigation_id, record_type, record_id, sku_id, location_id)",mitigation_options.mitigation_id,Stable candidate ordinal for the shortage and configured source.
+action_ledger,record_id,id,yes,typed source key,,"Composite PK (mitigation_id, record_type, record_id, sku_id, location_id)",,"Original receipt, supply source or applied action."
+action_ledger,sku_id,id,yes,SKU-######,,"Composite PK (mitigation_id, record_type, record_id, sku_id, location_id)",skus.sku_id,SKU of the affected projection or record.
+action_ledger,location_id,id,yes,LOC-###,,"Composite PK (mitigation_id, record_type, record_id, sku_id, location_id)",locations.location_id,Location of the affected record.
+action_ledger,record_type,enum,yes,source_available|component_available|original_PO_receipt|action_receipt,,"Composite PK (mitigation_id, record_type, record_id, sku_id, location_id)",,Audited kind of movement.
+action_ledger,before_date,date,no,YYYY-MM-DD,,,,Original availability/receipt date. Blank for a newly created receipt.
+action_ledger,after_date,date,yes,YYYY-MM-DD,,,,Updated availability/receipt date.
+action_ledger,before_quantity,int,yes,>=0,base units,,,Prior quantity of audited availability or receipt.
+action_ledger,after_quantity,int,yes,>=0,base units,,,Quantity after the action.
+input_issues,source_id,id,yes,typed source key,,PK,,"PO, route, substitute mapping, supplier offer, plant lane or input record."
+input_issues,code,str,yes,input issue code,,,,Rule violated on the cited input.
+input_issues,reason,str,yes,derived text,,,,"Policy reason, rejection explanation or decision rule."
+ground_truth,case_id,str,yes,case input field,,PK,case_inputs.case_id,Copied from case_inputs.
+ground_truth,expected_code,str,yes,issue or decision code,,,,Rule observed in the specified case.
+ground_truth,expected_week10_receipts,int,yes,>=0,base units,,,Week 10 charger receipts.
+ground_truth,expected_week10_unmet,int,yes,>=0,base units,,,Week 10 newly unmet charger demand.
+ground_truth,expected_reason,str,yes,decision reason,,,,Expected rationale or rationale emitted by the engine.
+exceptions,case_id,str,yes,case input field,,PK,case_inputs.case_id,Copied from case_inputs.
+exceptions,issue_type,str,yes,case input field,,,,Copied from case_inputs.
+exceptions,target_table,str,yes,case input field,,,,Copied from case_inputs.
+exceptions,target_id,str,yes,case input field,,,,Copied from case_inputs.
+exceptions,field,str,yes,case input field,,,,Copied from case_inputs.
+exceptions,value,str,yes,case input field,,,,Copied from case_inputs.
+exceptions,observe_type,str,yes,case input field,,,,Copied from case_inputs.
+exceptions,observe_id,str,yes,case input field,,,,Copied from case_inputs.
+exceptions,actual_code,str,no,issue or decision code,,,,Rule observed in the specified case.
+exceptions,actual_week10_receipts,int,yes,>=0,base units,,,Week 10 charger receipts.
+exceptions,actual_week10_unmet,int,yes,>=0,base units,,,Week 10 newly unmet charger demand.
+exceptions,actual_reason,str,no,decision reason,,,,Expected rationale or rationale emitted by the engine.
+exceptions,expected_code,str,yes,issue or decision code,,,,Rule observed in the specified case.
+exceptions,expected_week10_receipts,int,yes,>=0,base units,,,Week 10 charger receipts.
+exceptions,expected_week10_unmet,int,yes,>=0,base units,,,Week 10 newly unmet charger demand.
+exceptions,expected_reason,str,yes,decision reason,,,,Expected rationale or rationale emitted by the engine.
+exceptions,passed,bool,yes,True|False,,,,All actual values equal the independent expected values.
